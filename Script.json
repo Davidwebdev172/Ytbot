@@ -1,0 +1,30 @@
+{
+  "title": "3 Crazy Facts About Space",
+  "scenes": [
+    {
+      "narration": "Space is completely silent, and it is way weirder than you think. Here are three crazy space facts.",
+      "caption": "3 Crazy Facts\nAbout Space",
+      "bg_color": "#0F172A"
+    },
+    {
+      "narration": "Fact one. One day on Venus is longer than an entire year on Venus. It spins so slowly that it orbits the Sun first.",
+      "caption": "1. On Venus,\n1 Day > 1 Year",
+      "bg_color": "#3B1D5E"
+    },
+    {
+      "narration": "Fact two. Footprints left on the Moon stay there for millions of years because there is no wind or rain to erase them.",
+      "caption": "2. Moon Footprints\nLast Millions of Years",
+      "bg_color": "#1E3A5F"
+    },
+    {
+      "narration": "Fact three. Neutron stars are so dense that a single teaspoon of one weighs about six billion tons on Earth.",
+      "caption": "3. 1 Teaspoon =\n6 Billion Tons",
+      "bg_color": "#064E3B"
+    },
+    {
+      "narration": "Follow for more mind-blowing facts in thirty seconds.",
+      "caption": "Follow for More\n30-Second Facts",
+      "bg_color": "#7C2D12"
+    }
+  ]
+}
