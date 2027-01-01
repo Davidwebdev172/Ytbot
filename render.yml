@@ -1,0 +1,62 @@
+name: Render Vertical Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: "edge-tts voice name"
+        required: false
+        default: "en-US-ChristopherNeural"
+        type: choice
+        options:
+          - en-US-ChristopherNeural
+          - en-US-AriaNeural
+          - en-IN-PrabhatNeural
+          - en-IN-NeerjaNeural
+          - en-GB-RyanNeural
+      rate:
+        description: "Speech speed (e.g. +0%, +5%, +10%)"
+        required: false
+        default: "+5%"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg and bold system fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir edge-tts Pillow
+
+      - name: Render output.mp4
+        env:
+          TTS_VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
+          TTS_RATE: ${{ inputs.rate || '+5%' }}
+        run: python make_video.py --script script.json --output output.mp4
+
+      - name: Upload rendered video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vertical-short-video
+          path: output.mp4
+          if-no-files-found: error
+          retention-days: 14
